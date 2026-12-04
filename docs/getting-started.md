@@ -1,5 +1,7 @@
 # Getting started
 
+Install the module, create a generator and render your first QR code as SVG, PNG or EPS.
+
 Add the module:
 
 ```sh

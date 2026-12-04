@@ -1,7 +1,7 @@
 # laravel-go-qrcode
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-qrcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-qrcode/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: partial](https://img.shields.io/badge/parity-partial%20%C2%B7%2044%20fixtures-yellow?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-qrcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-qrcode/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2044%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Generate styled QR codes in SVG, PNG and EPS for Go and Laravel for Go.
@@ -42,7 +42,7 @@ Follows [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/sim
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 50 | 23 | 22 | 5 | 44 | 2026-12-04 |
+| full | 50 | 25 | 25 | 0 | 44 | 2026-12-04 |
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
@@ -55,6 +55,8 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 - PNG logos come from data or image values supplied by the application. The generator snapshots the logo and fits its exact aspect ratio inside the symbol. Logo requests for SVG and EPS return errors. `Size` is bounded and PNG requires at least one pixel per module.
 - Typed payload builders validate phone numbers, coordinates and URI fields. Email uses percent escaping and CRLF body line endings, SMS uses an escaped body query, WiFi escapes delimiters and spells out boolean values, and Bitcoin uses exact decimal amounts and omits empty queries.
 
+- Laravel for Go apps install the adapter explicitly and resolve the generator from the application context. Only the inline SVG helper returns trusted template markup. The PNG helper supplies an image data URI, and HTTP image responses carry bytes and the appropriate media type.
+
 ## Installation and configuration
 
 See the [guide](docs/index.md).
@@ -64,11 +66,11 @@ See the [guide](docs/index.md).
 <!-- kit:compatibility -->
 | Module | Framework | Go |
 | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-qrcode` | none | 1.27 |
+| `github.com/bowerbird-si/laravel-go-qrcode` | `go.laravel.com` v0.2.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-16 tests · 44 PHP fixtures (counted by `kit readme`)
+18 tests · 44 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

@@ -17,7 +17,7 @@ source = "github.com/bowerbird-si/laravel-rust-qrcode@788716653c5f186632759ff16f
 path = "testdata/conformance"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-04
 
 # The ability rows come from the owner: `scripts/kit parity sync` adds them as planned rows. Set each
@@ -340,32 +340,40 @@ tests = ["payload_test.go::TestPayloadHelpers"]
 [[ability]]
 id = "laravel.provider.register"
 upstream = "QrCodeServiceProvider::register and Composer discovery"
-status = "planned"
+status = "covered"
 core = false
+tests = ["laravelqr/laravelqr_test.go::TestLaravelRouteAndView"]
 
 [[ability]]
 id = "laravel.provider.provides"
 upstream = "QrCodeServiceProvider::provides"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The Go package registers a typed service and view functions up front. Laravel for Go uses explicit package installation without PHP deferred-provider metadata."
+tests = ["laravelqr/laravelqr_test.go::TestLaravelRouteAndView"]
 
 [[ability]]
 id = "laravel.facade"
 upstream = "QrCode facade alias and cache clear"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Applications explicitly install the Go package and resolve its immutable generator from the current application context. Composer aliases and static facade dispatch are PHP-specific."
+tests = ["laravelqr/laravelqr_test.go::TestLaravelRouteAndView"]
 
 [[ability]]
 id = "laravel.html"
 upstream = "Generator::generate HtmlString and documented Blade use"
-status = "planned"
+status = "diverged"
 core = true
+reason = "Only the inline SVG template helper returns trusted HTML. PNG and EPS remain binary response bodies without wrapping in an HTML string."
+tests = ["laravelqr/laravelqr_test.go::TestLaravelRouteAndView"]
 
 [[ability]]
 id = "laravel.image"
 upstream = "Documented email embed and base64 PNG"
-status = "planned"
+status = "covered"
 core = false
+tests = ["laravelqr/laravelqr_test.go::TestLaravelRouteAndView"]
 
 [[ability]]
 id = "encoding.shift-jis"

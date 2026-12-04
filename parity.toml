@@ -12,8 +12,8 @@ url = "https://github.com/SimpleSoftwareIO/simple-qrcode"
 [fixtures]
 # The fixtures come from their owner, another port of the same package. `scripts/kit parity sync`
 # copies them into `path` and copies the owner's count here; the owner's ability ids are shared.
-count = 44
-source = "github.com/bowerbird-si/laravel-rust-qrcode@788716653c5f186632759ff16fb86aecc1c63007:conformance/fixtures"
+count = 74
+source = "github.com/bowerbird-si/laravel-rust-qrcode@560b77018a36023d81093498784c17abd234e6f9:conformance/fixtures"
 path = "testdata/conformance"
 
 [parity]
@@ -42,42 +42,42 @@ id = "format.svg"
 upstream = "Generator::format('svg')"
 status = "covered"
 core = true
-tests = ["render_test.go::TestVectorFormats"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/default-svg", "render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "format.png"
 upstream = "Generator::format('png')"
 status = "covered"
 core = true
-tests = ["render_test.go::TestPNGDecodes", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/raster-png", "render_test.go::TestPNGDecodes", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "format.eps"
 upstream = "Generator::format('eps')"
 status = "covered"
 core = false
-tests = ["render_test.go::TestVectorFormats"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/sized-eps", "render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "format.invalid"
 upstream = "Generator::format validation"
 status = "covered"
 core = false
-tests = ["render_test.go::TestFormatAndWriter"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/invalid-format", "render_test.go::TestFormatAndWriter"]
 
 [[ability]]
 id = "size"
 upstream = "Generator::size"
 status = "covered"
 core = true
-tests = ["render_test.go::TestFormatAndWriter", "render_test.go::TestAlphaAndRasterDimensions"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/sized-svg", "render_test.go::TestFormatAndWriter", "render_test.go::TestAlphaAndRasterDimensions"]
 
 [[ability]]
 id = "margin"
 upstream = "Generator::margin"
 status = "covered"
 core = true
-tests = ["render_test.go::TestSquarePNGMatrixAndQuietZone"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/raster-png", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "correction"
@@ -106,14 +106,14 @@ id = "color.foreground"
 upstream = "Generator::color"
 status = "covered"
 core = false
-tests = ["render_test.go::TestAlphaAndRasterDimensions"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/colored-png", "render_test.go::TestAlphaAndRasterDimensions"]
 
 [[ability]]
 id = "color.background"
 upstream = "Generator::backgroundColor"
 status = "covered"
 core = false
-tests = ["render_test.go::TestAlphaAndRasterDimensions", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/alpha-png", "render_test.go::TestAlphaAndRasterDimensions", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "color.create"
@@ -150,7 +150,7 @@ upstream = "Generator::eyeColor"
 status = "diverged"
 core = false
 reason = "Go takes outer and inner colors in physical order. PHP names the outer ring color inner and defaults the actual center to black when the second color is omitted."
-tests = ["render_test.go::TestFinderOuterAndInnerColors"]
+tests = ["behavior_conformance_test.go::TestOracleRendering/eye-color-position", "render_test.go::TestFinderOuterAndInnerColors"]
 
 [[ability]]
 id = "merge.file"
@@ -289,21 +289,22 @@ upstream = "Generator::email and Email"
 status = "diverged"
 core = false
 reason = "Go escapes mail query spaces as percent-20 and normalizes body line breaks to CRLF. PHP uses form encoding with plus for spaces."
-tests = ["payload_test.go::TestPayloadHelpers/email"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers/email-fields", "payload_test.go::TestPayloadHelpers/email"]
 
 [[ability]]
 id = "helper.geo"
 upstream = "Generator::geo and Geo"
-status = "covered"
+status = "diverged"
+reason = "Go validates latitude and longitude and uses plain decimals even for tiny coordinates. PHP may format them using scientific notation."
 core = false
-tests = ["payload_test.go::TestPayloadHelpers/geo", "payload_test.go::TestPayloadValidation"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers/geo-small", "payload_test.go::TestPayloadHelpers/geo", "payload_test.go::TestPayloadValidation"]
 
 [[ability]]
 id = "helper.phone"
 upstream = "Generator::phoneNumber and PhoneNumber"
 status = "covered"
 core = false
-tests = ["payload_test.go::TestPayloadHelpers/phone", "payload_test.go::TestPayloadValidation"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers/phone-vanity", "payload_test.go::TestPayloadHelpers/phone", "payload_test.go::TestPayloadValidation"]
 
 [[ability]]
 id = "helper.sms"
@@ -311,7 +312,7 @@ upstream = "Generator::SMS and SMS"
 status = "diverged"
 core = false
 reason = "Go uses an RFC 5724 body query with percent escaping. PHP appends an unescaped &body= suffix."
-tests = ["payload_test.go::TestPayloadHelpers/SMS"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers/sms-reserved-body", "payload_test.go::TestPayloadHelpers/SMS"]
 
 [[ability]]
 id = "helper.wifi"
@@ -319,7 +320,7 @@ upstream = "Generator::wiFi and WiFi"
 status = "diverged"
 core = false
 reason = "Go escapes WiFi delimiters and emits true or false for an explicit hidden setting. PHP writes raw fields and coerces boolean values to 1 or an empty string."
-tests = ["payload_test.go::TestPayloadHelpers/WiFi escaped"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers/wifi-delimiter-in-ssid", "payload_test.go::TestPayloadHelpers/WiFi escaped"]
 
 [[ability]]
 id = "helper.btc"
@@ -327,7 +328,7 @@ upstream = "Generator::BTC and BTC"
 status = "diverged"
 core = false
 reason = "Go uses an exact decimal amount, percent-escapes URI parameters, and omits the question mark for an absent query."
-tests = ["payload_test.go::TestPayloadHelpers/BTC decimal"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers/btc-full", "payload_test.go::TestPayloadHelpers/BTC decimal"]
 
 [[ability]]
 id = "helper.dispatch"
@@ -335,7 +336,7 @@ upstream = "Generator::__call and DataTypeInterface"
 status = "diverged"
 core = false
 reason = "Go exposes explicitly typed payload builders and composes their output with Generate. PHP dispatches helper method names dynamically to classes."
-tests = ["payload_test.go::TestPayloadHelpers"]
+tests = ["behavior_conformance_test.go::TestOracleHelpers", "payload_test.go::TestPayloadHelpers"]
 
 [[ability]]
 id = "laravel.provider.register"

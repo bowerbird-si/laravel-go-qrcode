@@ -2,8 +2,8 @@
 # `kit upgrade` updates [kit]; the rest is yours. Reference: the kit's README.
 
 [kit]
-version = "0.1.6"
-commit = "147831a2212c9156862f592dc986c8147945a8a1"
+version = "0.1.8"
+commit = "f511c069afdf3e765eaa38113a3fc894869b9dc9"
 
 [package]
 name = "laravel-go-qrcode"

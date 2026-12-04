@@ -1,4 +1,4 @@
-// Package qrcode is the laravel-go-qrcode module. Generate styled QR codes in SVG, PNG and EPS for Go and Laravel for Go.
+// Package qrcode is the Go port of simplesoftwareio/simple-qrcode for styled SVG, PNG and EPS QR codes.
 //
-// It is a port of simplesoftwareio/simple-qrcode (https://github.com/SimpleSoftwareIO/simple-qrcode) to Laravel for Go.
+// Community package, not affiliated with Laravel.
 package qrcode

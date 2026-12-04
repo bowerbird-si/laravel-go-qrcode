@@ -1,9 +1,7 @@
 # laravel-go-qrcode
 
 <!-- kit:badges -->
-[![CI](https://github.com/bowerbird-si/laravel-go-qrcode/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/bowerbird-si/laravel-go-qrcode/actions/workflows/ci.yml)
-[![Go 1.27](https://img.shields.io/badge/Go-1.27-blue)](#compatibility)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-qrcode/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-qrcode/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: partial](https://img.shields.io/badge/parity-partial%20%C2%B7%2044%20fixtures-yellow?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Generate styled QR codes in SVG, PNG and EPS for Go and Laravel for Go.
@@ -66,7 +64,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-2 tests · 44 PHP fixtures (counted by `kit readme`)
+10 tests · 44 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

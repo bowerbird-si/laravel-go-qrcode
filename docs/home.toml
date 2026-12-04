@@ -1,0 +1,44 @@
+tagline = "Styled QR codes for Go and Laravel for Go."
+lead = "Render QR codes as SVG, PNG or EPS. Set module and eye shapes, colors and gradients, and add logos to PNG output."
+
+[[feature]]
+title = "PHP conformance fixtures"
+text = "Tests compare behavior with fixtures from `simplesoftwareio/simple-qrcode` 4.2.0. The parity matrix records tested abilities and deliberate differences."
+
+[[feature]]
+title = "Typed payload helpers"
+text = "Build payloads for WiFi networks, email, SMS, geographic coordinates, phone numbers and Bitcoin payments. Each helper validates its input."
+
+[[feature]]
+title = "Laravel for Go adapter"
+text = "Register `laravelqr` to use a shared generator, view helpers and image responses with the matching content type."
+
+[[example]]
+title = "Render SVG and PNG"
+text = "Reuse the generator to render the same text as SVG or a PNG data URI."
+lang = "go"
+code = """
+g, err := qrcode.New(qrcode.Size(200), qrcode.Margin(4))
+if err != nil {
+	log.Fatal(err)
+}
+
+svg, err := g.SVG("https://example.com")
+if err != nil {
+	log.Fatal(err)
+}
+
+src, err := g.DataURI("https://example.com", qrcode.PNGFormat)
+if err != nil {
+	log.Fatal(err)
+}
+"""
+
+[[example]]
+title = "Show a QR code in a Laravel view"
+text = "Register the adapter to inline SVG with `qrcode` or get a PNG data URI with `qrcodeSrc`."
+lang = "html"
+code = """
+{{ qrcode .TicketURL }}
+<img src="{{ qrcodeSrc .TicketURL }}" alt="Ticket QR code">
+"""

@@ -142,6 +142,18 @@ func TestPNGPhysicalStyles(t *testing.T) {
 				t.Fatal(err)
 			}
 			im := pngImage(t, styled, text)
+			// These two adjacent dark cells share a vertical edge. Rounded
+			// modules join at the edge, while separate dots leave a gap.
+			if !matrix.At(16, 8) || !matrix.At(17, 8) {
+				t.Fatal("fixture no longer has the expected adjacent dark modules")
+			}
+			edge := ink
+			if style == Dot {
+				edge = paper
+			}
+			if got := color.NRGBAModel.Convert(im.At(419, 250)); got != edge {
+				t.Fatalf("style %d at shared edge = %v, want %v", style, got, edge)
+			}
 			for y := 8; y < matrix.Size()-1; y++ {
 				for x := 8; x < matrix.Size()-1; x++ {
 					if !matrix.At(x, y) || matrix.At(x-1, y) || matrix.At(x, y-1) {

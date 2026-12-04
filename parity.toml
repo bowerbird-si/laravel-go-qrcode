@@ -26,254 +26,316 @@ verified = 2026-12-04
 [[ability]]
 id = "generate"
 upstream = "Generator::generate and Writer defaults"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestOracleEncoding", "render_test.go::TestFormatAndWriter"]
 
 [[ability]]
 id = "generate.file"
 upstream = "Generator::generate with filename"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestFormatAndWriter", "render_test.go::TestWriteToReturnsShortWrite"]
 
 [[ability]]
 id = "format.svg"
 upstream = "Generator::format('svg')"
-status = "planned"
+status = "covered"
 core = true
+tests = ["render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "format.png"
 upstream = "Generator::format('png')"
-status = "planned"
+status = "covered"
 core = true
+tests = ["render_test.go::TestPNGDecodes", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "format.eps"
 upstream = "Generator::format('eps')"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "format.invalid"
 upstream = "Generator::format validation"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestFormatAndWriter"]
 
 [[ability]]
 id = "size"
 upstream = "Generator::size"
-status = "planned"
+status = "covered"
 core = true
+tests = ["render_test.go::TestFormatAndWriter", "render_test.go::TestAlphaAndRasterDimensions"]
 
 [[ability]]
 id = "margin"
 upstream = "Generator::margin"
-status = "planned"
+status = "covered"
 core = true
+tests = ["render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "correction"
 upstream = "Generator::errorCorrection"
-status = "planned"
+status = "covered"
 core = true
+tests = ["conformance_test.go::TestOracleEncoding"]
 
 [[ability]]
 id = "encoding"
 upstream = "Generator::encoding"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestOracleEncoding"]
 
 [[ability]]
 id = "matrix.auto"
 upstream = "Writer automatic encoding policy"
-status = "planned"
+status = "diverged"
 core = true
+reason = "The encoder uses its standard mask scoring and chooses the smallest fitting version. For example, 34 digits at level M fit version 1 in Go and use version 2 in PHP. Controlled matrices and automatic decoded payloads are tested."
+tests = ["conformance_test.go::TestOracleEncoding"]
 
 [[ability]]
 id = "color.foreground"
 upstream = "Generator::color"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestAlphaAndRasterDimensions"]
 
 [[ability]]
 id = "color.background"
 upstream = "Generator::backgroundColor"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestAlphaAndRasterDimensions", "render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "color.create"
 upstream = "Generator::createColor"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Callers construct native color.NRGBA values with 0 to 255 opacity. PHP createColor returns a Bacon color with a 0 to 100 alpha scale."
+tests = ["render_test.go::TestAlphaAndRasterDimensions"]
 
 [[ability]]
 id = "gradient"
 upstream = "Generator::gradient"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestGradientDirections", "render_test.go::TestPNGDecodes/gradient"]
 
 [[ability]]
 id = "style"
 upstream = "Generator::style"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestPNGDecodes", "render_test.go::TestInvalidInputAndOptions"]
 
 [[ability]]
 id = "eye"
 upstream = "Generator::eye"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestFinderOuterAndInnerColors", "render_test.go::TestPNGDecodes"]
 
 [[ability]]
 id = "eye.color"
 upstream = "Generator::eyeColor"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go takes outer and inner colors in physical order. PHP names the outer ring color inner and defaults the actual center to black when the second color is omitted."
+tests = ["render_test.go::TestFinderOuterAndInnerColors"]
 
 [[ability]]
 id = "merge.file"
 upstream = "Generator::merge"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Callers read their own local file and pass bytes or an image. PHP file paths may resolve relative to the application or be read through URL wrappers."
+tests = ["render_test.go::TestLogoBytes"]
 
 [[ability]]
 id = "merge.bytes"
 upstream = "Generator::mergeString"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestLogoBytes"]
 
 [[ability]]
 id = "merge.format"
 upstream = "Generator PNG-only merge"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Adding a logo to a non-PNG format returns ErrInvalidOption. PHP silently omits the logo."
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "image.decode"
 upstream = "Image::__construct"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestLogoBytes"]
 
 [[ability]]
 id = "image.width"
 upstream = "Image::getWidth"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "image.height"
 upstream = "Image::getHeight"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "image.get"
 upstream = "Image::getImageResource"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go accepts image.Image supplied by the caller in place of exposing a GD resource."
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "image.set"
 upstream = "Image::setImageResource"
-status = "planned"
+status = "diverged"
 core = false
+reason = "A logo is snapshotted for immutable generator reuse. Applications can create a new option with an updated image."
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "image.merge.new"
 upstream = "ImageMerge::__construct"
-status = "planned"
+status = "covered"
 core = false
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "image.merge"
 upstream = "ImageMerge::merge"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go fits the centered logo within the symbol and uses its exact aspect ratio. PHP rounds that ratio before calculating the output height."
+tests = ["render_test.go::TestLogoSnapshotsAndMerges"]
 
 [[ability]]
 id = "renderer.writer"
 upstream = "Generator::getWriter"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go exposes io.Writer rendering and read-only matrices for custom consumers in place of Bacon's Writer object."
+tests = ["render_test.go::TestFormatAndWriter"]
 
 [[ability]]
 id = "renderer.get"
 upstream = "Generator::getRenderer"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go renders with the generator's format methods. Encode exposes a read-only matrix for custom rendering without a Bacon renderer object."
+tests = ["render_test.go::TestSquarePNGMatrixAndQuietZone"]
 
 [[ability]]
 id = "renderer.style"
 upstream = "Generator::getRendererStyle"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go uses typed generator options and does not expose a Bacon RendererStyle object."
+tests = ["render_test.go::TestPNGDecodes"]
 
 [[ability]]
 id = "renderer.format"
 upstream = "Generator::getFormatter"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go selects a typed format and returns the rendered bytes or sends them to a writer. It does not expose a Bacon image backend."
+tests = ["render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "renderer.module"
 upstream = "Generator::getModule"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go configures module geometry with a typed option and provides the raw matrix for custom consumers."
+tests = ["render_test.go::TestPNGDecodes/rounded"]
 
 [[ability]]
 id = "renderer.eye"
 upstream = "Generator::getEye"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go configures the finder shape with a typed option without returning a Bacon EyeInterface."
+tests = ["render_test.go::TestFinderOuterAndInnerColors"]
 
 [[ability]]
 id = "renderer.fill"
 upstream = "Generator::getFill"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go configures native colors and gradients through options without returning a Bacon Fill object."
+tests = ["render_test.go::TestGradientDirections"]
 
 [[ability]]
 id = "helper.email"
 upstream = "Generator::email and Email"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go escapes mail query spaces as percent-20 and normalizes body line breaks to CRLF. PHP uses form encoding with plus for spaces."
+tests = ["payload_test.go::TestPayloadHelpers/email"]
 
 [[ability]]
 id = "helper.geo"
 upstream = "Generator::geo and Geo"
-status = "planned"
+status = "covered"
 core = false
+tests = ["payload_test.go::TestPayloadHelpers/geo", "payload_test.go::TestPayloadValidation"]
 
 [[ability]]
 id = "helper.phone"
 upstream = "Generator::phoneNumber and PhoneNumber"
-status = "planned"
+status = "covered"
 core = false
+tests = ["payload_test.go::TestPayloadHelpers/phone", "payload_test.go::TestPayloadValidation"]
 
 [[ability]]
 id = "helper.sms"
 upstream = "Generator::SMS and SMS"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go uses an RFC 5724 body query with percent escaping. PHP appends an unescaped &body= suffix."
+tests = ["payload_test.go::TestPayloadHelpers/SMS"]
 
 [[ability]]
 id = "helper.wifi"
 upstream = "Generator::wiFi and WiFi"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go escapes WiFi delimiters and emits true or false for an explicit hidden setting. PHP writes raw fields and coerces boolean values to 1 or an empty string."
+tests = ["payload_test.go::TestPayloadHelpers/WiFi escaped"]
 
 [[ability]]
 id = "helper.btc"
 upstream = "Generator::BTC and BTC"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go uses an exact decimal amount, percent-escapes URI parameters, and omits the question mark for an absent query."
+tests = ["payload_test.go::TestPayloadHelpers/BTC decimal"]
 
 [[ability]]
 id = "helper.dispatch"
 upstream = "Generator::__call and DataTypeInterface"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go exposes explicitly typed payload builders and composes their output with Generate. PHP dispatches helper method names dynamically to classes."
+tests = ["payload_test.go::TestPayloadHelpers"]
 
 [[ability]]
 id = "laravel.provider.register"
@@ -308,17 +370,22 @@ core = false
 [[ability]]
 id = "encoding.shift-jis"
 upstream = "Bacon Shift-JIS dispatch and aliases"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Go normalizes Shift-JIS aliases, writes ECI 20 in byte mode, and encodes valid Kanji without the pinned PHP TypeError."
+tests = ["conformance_test.go::TestOracleEncoding/shift-jis-broken-kanji"]
 
 [[ability]]
 id = "encoding.invalid"
 upstream = "Unknown and nonexistent encoding labels"
-status = "planned"
+status = "diverged"
 core = false
+reason = "An unknown encoding label is rejected when configuring the generator, including cases where numeric data could otherwise skip transcoding."
+tests = ["conformance_test.go::TestOracleEncoding/unknown-encoding-byte"]
 
 [[ability]]
 id = "generate.text"
 upstream = "UTF-8 input to the PHP writer"
-status = "planned"
+status = "covered"
 core = false
+tests = ["conformance_test.go::TestOracleEncoding", "render_test.go::TestPNGDecodes"]

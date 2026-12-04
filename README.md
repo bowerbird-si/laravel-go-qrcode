@@ -42,14 +42,18 @@ Follows [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/sim
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 50 | 0 | 0 | 50 | 44 | 2026-12-04 |
+| partial | 50 | 23 | 22 | 5 | 44 | 2026-12-04 |
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+- Automatic encoding can choose a different mask or a smaller QR version. The suite compares controlled matrices and checks automatic payloads independently.
+- Shift-JIS accepts its common aliases and preserves Kanji or emits ECI for byte segments. Unknown encodings produce an option error, and ISO-8859-12 has no byte encoder. PHP's Shift-JIS defects are tracked in [Bacon #170](https://github.com/Bacon/BaconQrCode/pull/170) and [Bacon #172](https://github.com/Bacon/BaconQrCode/issues/172).
+- Rendering takes native Go options and exposes the symbol matrix and writer output for custom consumers. Colors use Go's 0–255 opacity scale. Finder colors follow outer ring, then inner center. EPS requires opaque colors.
+- PNG logos come from data or image values supplied by the application. The generator snapshots the logo and fits its exact aspect ratio inside the symbol. Logo requests for SVG and EPS return errors. `Size` is bounded and PNG requires at least one pixel per module.
+- Typed payload builders validate phone numbers, coordinates and URI fields. Email uses percent escaping and CRLF body line endings, SMS uses an escaped body query, WiFi escapes delimiters and spells out boolean values, and Bitcoin uses exact decimal amounts and omits empty queries.
 
 ## Installation and configuration
 
@@ -64,7 +68,7 @@ See the [guide](docs/index.md).
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-10 tests · 44 PHP fixtures (counted by `kit readme`)
+16 tests · 44 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

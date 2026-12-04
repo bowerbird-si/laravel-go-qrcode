@@ -1,0 +1,324 @@
+# The PHP parity contract for this port. Format: the kit's parity/README.md.
+# Validate with `scripts/kit parity validate`; the README's parity table is generated from it.
+schema = 1
+
+[upstream]
+package = "simplesoftwareio/simple-qrcode"
+version = "4.2.0"
+commit = "916db7948ca6772d54bb617259c768c9cdc8d537"     # the full commit SHA of that release
+license = "MIT"
+url = "https://github.com/SimpleSoftwareIO/simple-qrcode"
+
+[fixtures]
+# The fixtures come from their owner, another port of the same package. `scripts/kit parity sync`
+# copies them into `path` and copies the owner's count here; the owner's ability ids are shared.
+count = 44
+source = "github.com/bowerbird-si/laravel-rust-qrcode@788716653c5f186632759ff16fb86aecc1c63007:conformance/fixtures"
+path = "testdata/conformance"
+
+[parity]
+level = "partial"
+verified = 2026-12-04
+
+# The ability rows come from the owner: `scripts/kit parity sync` adds them as planned rows. Set each
+# row's status and tests for this port; the ids stay the owner's.
+
+[[ability]]
+id = "generate"
+upstream = "Generator::generate and Writer defaults"
+status = "planned"
+core = true
+
+[[ability]]
+id = "generate.file"
+upstream = "Generator::generate with filename"
+status = "planned"
+core = false
+
+[[ability]]
+id = "format.svg"
+upstream = "Generator::format('svg')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "format.png"
+upstream = "Generator::format('png')"
+status = "planned"
+core = true
+
+[[ability]]
+id = "format.eps"
+upstream = "Generator::format('eps')"
+status = "planned"
+core = false
+
+[[ability]]
+id = "format.invalid"
+upstream = "Generator::format validation"
+status = "planned"
+core = false
+
+[[ability]]
+id = "size"
+upstream = "Generator::size"
+status = "planned"
+core = true
+
+[[ability]]
+id = "margin"
+upstream = "Generator::margin"
+status = "planned"
+core = true
+
+[[ability]]
+id = "correction"
+upstream = "Generator::errorCorrection"
+status = "planned"
+core = true
+
+[[ability]]
+id = "encoding"
+upstream = "Generator::encoding"
+status = "planned"
+core = false
+
+[[ability]]
+id = "matrix.auto"
+upstream = "Writer automatic encoding policy"
+status = "planned"
+core = true
+
+[[ability]]
+id = "color.foreground"
+upstream = "Generator::color"
+status = "planned"
+core = false
+
+[[ability]]
+id = "color.background"
+upstream = "Generator::backgroundColor"
+status = "planned"
+core = false
+
+[[ability]]
+id = "color.create"
+upstream = "Generator::createColor"
+status = "planned"
+core = false
+
+[[ability]]
+id = "gradient"
+upstream = "Generator::gradient"
+status = "planned"
+core = false
+
+[[ability]]
+id = "style"
+upstream = "Generator::style"
+status = "planned"
+core = false
+
+[[ability]]
+id = "eye"
+upstream = "Generator::eye"
+status = "planned"
+core = false
+
+[[ability]]
+id = "eye.color"
+upstream = "Generator::eyeColor"
+status = "planned"
+core = false
+
+[[ability]]
+id = "merge.file"
+upstream = "Generator::merge"
+status = "planned"
+core = false
+
+[[ability]]
+id = "merge.bytes"
+upstream = "Generator::mergeString"
+status = "planned"
+core = false
+
+[[ability]]
+id = "merge.format"
+upstream = "Generator PNG-only merge"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.decode"
+upstream = "Image::__construct"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.width"
+upstream = "Image::getWidth"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.height"
+upstream = "Image::getHeight"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.get"
+upstream = "Image::getImageResource"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.set"
+upstream = "Image::setImageResource"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.merge.new"
+upstream = "ImageMerge::__construct"
+status = "planned"
+core = false
+
+[[ability]]
+id = "image.merge"
+upstream = "ImageMerge::merge"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.writer"
+upstream = "Generator::getWriter"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.get"
+upstream = "Generator::getRenderer"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.style"
+upstream = "Generator::getRendererStyle"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.format"
+upstream = "Generator::getFormatter"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.module"
+upstream = "Generator::getModule"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.eye"
+upstream = "Generator::getEye"
+status = "planned"
+core = false
+
+[[ability]]
+id = "renderer.fill"
+upstream = "Generator::getFill"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.email"
+upstream = "Generator::email and Email"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.geo"
+upstream = "Generator::geo and Geo"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.phone"
+upstream = "Generator::phoneNumber and PhoneNumber"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.sms"
+upstream = "Generator::SMS and SMS"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.wifi"
+upstream = "Generator::wiFi and WiFi"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.btc"
+upstream = "Generator::BTC and BTC"
+status = "planned"
+core = false
+
+[[ability]]
+id = "helper.dispatch"
+upstream = "Generator::__call and DataTypeInterface"
+status = "planned"
+core = false
+
+[[ability]]
+id = "laravel.provider.register"
+upstream = "QrCodeServiceProvider::register and Composer discovery"
+status = "planned"
+core = false
+
+[[ability]]
+id = "laravel.provider.provides"
+upstream = "QrCodeServiceProvider::provides"
+status = "planned"
+core = false
+
+[[ability]]
+id = "laravel.facade"
+upstream = "QrCode facade alias and cache clear"
+status = "planned"
+core = false
+
+[[ability]]
+id = "laravel.html"
+upstream = "Generator::generate HtmlString and documented Blade use"
+status = "planned"
+core = true
+
+[[ability]]
+id = "laravel.image"
+upstream = "Documented email embed and base64 PNG"
+status = "planned"
+core = false
+
+[[ability]]
+id = "encoding.shift-jis"
+upstream = "Bacon Shift-JIS dispatch and aliases"
+status = "planned"
+core = false
+
+[[ability]]
+id = "encoding.invalid"
+upstream = "Unknown and nonexistent encoding labels"
+status = "planned"
+core = false
+
+[[ability]]
+id = "generate.text"
+upstream = "UTF-8 input to the PHP writer"
+status = "planned"
+core = false

@@ -42,7 +42,7 @@ id = "format.svg"
 upstream = "Generator::format('svg')"
 status = "covered"
 core = true
-tests = ["behavior_conformance_test.go::TestOracleRendering/default-svg", "render_test.go::TestVectorFormats"]
+tests = ["render_occupancy_test.go::TestVectorModuleOccupancy", "behavior_conformance_test.go::TestOracleRendering/default-svg", "render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "format.png"
@@ -56,7 +56,7 @@ id = "format.eps"
 upstream = "Generator::format('eps')"
 status = "covered"
 core = false
-tests = ["behavior_conformance_test.go::TestOracleRendering/sized-eps", "render_test.go::TestVectorFormats"]
+tests = ["render_occupancy_test.go::TestVectorModuleOccupancy", "behavior_conformance_test.go::TestOracleRendering/sized-eps", "render_test.go::TestVectorFormats"]
 
 [[ability]]
 id = "format.invalid"
@@ -128,21 +128,21 @@ id = "gradient"
 upstream = "Generator::gradient"
 status = "covered"
 core = false
-tests = ["render_test.go::TestGradientDirections", "render_test.go::TestPNGDecodes/gradient"]
+tests = ["render_occupancy_test.go::TestPNGGradientColorsDarkModules", "render_test.go::TestGradientDirections", "render_test.go::TestPNGDecodes/gradient"]
 
 [[ability]]
 id = "style"
 upstream = "Generator::style"
 status = "covered"
 core = false
-tests = ["render_test.go::TestPNGDecodes", "render_test.go::TestInvalidInputAndOptions"]
+tests = ["render_occupancy_test.go::TestPNGPhysicalStyles", "render_test.go::TestPNGDecodes", "render_test.go::TestInvalidInputAndOptions"]
 
 [[ability]]
 id = "eye"
 upstream = "Generator::eye"
 status = "covered"
 core = false
-tests = ["render_test.go::TestFinderOuterAndInnerColors", "render_test.go::TestPNGDecodes"]
+tests = ["render_occupancy_test.go::TestPNGPhysicalStyles", "render_test.go::TestFinderOuterAndInnerColors", "render_test.go::TestPNGDecodes"]
 
 [[ability]]
 id = "eye.color"
@@ -302,7 +302,8 @@ tests = ["behavior_conformance_test.go::TestOracleHelpers/geo-small", "payload_t
 [[ability]]
 id = "helper.phone"
 upstream = "Generator::phoneNumber and PhoneNumber"
-status = "covered"
+status = "diverged"
+reason = "Go validates telephone numbers and converts spaces to hyphens as URI visual separators. PHP preserves spaces and otherwise returns the number verbatim."
 core = false
 tests = ["behavior_conformance_test.go::TestOracleHelpers/phone-vanity", "payload_test.go::TestPayloadHelpers/phone", "payload_test.go::TestPayloadValidation"]
 

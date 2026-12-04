@@ -9,7 +9,7 @@ QrCode::size(300)->margin(1)->errorCorrection('H')->generate('Hello');
 ```
 
 ```go
-g, err := qrcode.New(qrcode.Size(300), qrcode.Margin(4), qrcode.ErrorCorrection(qrcode.High))
+g, err := qrcode.New(qrcode.Size(300), qrcode.Margin(1), qrcode.ErrorCorrection(qrcode.High))
 svg, err := g.SVG("Hello")
 ```
 
@@ -31,7 +31,7 @@ Go renders PNG using the standard image encoder and a Go rasterizer.
 | PHP | Go |
 | --- | --- |
 | `size(300)` | `qrcode.Size(300)` |
-| `margin(1)` | `qrcode.Margin(4)` |
+| `margin(1)` | `qrcode.Margin(1)` |
 | `errorCorrection('L' / 'M' / 'Q' / 'H')` | `qrcode.ErrorCorrection(qrcode.Low / Medium / Quartile / High)` |
 | `encoding('UTF-8')` | `qrcode.Encoding("UTF-8")` |
 | `color(255, 0, 0)` | `qrcode.Foreground(color.NRGBA{R: 255, A: 255})` |

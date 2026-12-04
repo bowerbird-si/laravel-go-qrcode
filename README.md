@@ -78,7 +78,7 @@ Follows [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/sim
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| full | 50 | 24 | 26 | 0 | 74 | 2026-12-04 |
+| full | 50 | 23 | 27 | 0 | 74 | 2026-12-04 |
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
@@ -92,7 +92,7 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 - PNG logos come from file bytes or an image supplied by the app. A generator snapshots the logo and preserves its aspect ratio. A logo with an SVG or EPS request returns an option error.
 - Render size is bounded to 4096 pixels per side. PNG requires at least one pixel per module.
 - `Encode` exposes a read-only matrix for custom drawing. Format, style, eye and fill configuration use native Go options.
-- Payload helpers return typed-validation errors and build text for any renderer. Email escapes spaces and normalizes line endings. Geo coordinates use plain decimals. SMS uses an escaped body query and requires a recipient. WiFi escapes field delimiters and spells out boolean values. Bitcoin accepts an exact decimal amount and omits the question mark for an empty query. [Simple QrCode #169](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/169) · [Simple QrCode #333](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/333)
+- Payload helpers return typed-validation errors and build text for any renderer. Email escapes spaces and normalizes line endings. Geo coordinates use plain decimals. Phone numbers use hyphens for spaces. SMS uses an escaped body query and requires a recipient. WiFi escapes field delimiters and spells out boolean values. Bitcoin accepts an exact decimal amount and omits the question mark for an empty query. [Simple QrCode #169](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/169) · [Simple QrCode #333](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/333)
 - Laravel apps register the adapter explicitly and resolve the generator through the application context. Inline SVG is generated as trusted markup, while PNG and EPS responses carry bytes and the appropriate media type.
 
 ## Installation and configuration
@@ -109,7 +109,7 @@ See the [guide](docs/index.md): [options and styles](docs/options.md), [payloads
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-21 tests · 74 PHP fixtures (counted by `kit readme`)
+24 tests · 74 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

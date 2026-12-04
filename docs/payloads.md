@@ -45,6 +45,7 @@ package escapes `;`, `,`, `:`, `\` and `"` in the SSID and password.
 ## Differences from PHP
 
 - Email uses `%20` for spaces and CRLF in the message body.
+- Phone numbers use hyphens as visual separators where the input contains spaces.
 - SMS requires a recipient and percent-escapes the `?body=` query. [RFC 5724](https://www.rfc-editor.org/rfc/rfc5724)
 - Geo formats coordinates as decimal degrees, including very small values.
 - WiFi escapes delimiters and writes an explicit boolean as `true` or `false`. [Simple QrCode #333](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/333)

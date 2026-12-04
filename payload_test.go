@@ -16,6 +16,7 @@ func TestPayloadHelpers(t *testing.T) {
 		{"email without address", Email{Subject: new("")}, "mailto:?subject="},
 		{"geo", Geo{Latitude: 37.822214, Longitude: -122.481769}, "geo:37.822214,-122.481769"},
 		{"phone", PhoneNumber{Number: "1-800-Laravel"}, "tel:1-800-Laravel"},
+		{"phone with spaces", PhoneNumber{Number: "+32 9 123 45 67"}, "tel:+32-9-123-45-67"},
 		{"SMS", SMS{Number: "+1-555-555-5555", Body: new("A&B")}, "sms:+1-555-555-5555?body=A%26B"},
 		{"SMS without body", SMS{Number: "555-555-5555"}, "sms:555-555-5555"},
 		{"WiFi open", WiFi{SSID: "Network"}, "WIFI:S:Network;"},

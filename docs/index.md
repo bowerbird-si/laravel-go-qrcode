@@ -3,7 +3,7 @@
 Generate QR codes as SVG, PNG or EPS from Go, and show them in Laravel for Go views and responses. A port
 of [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/simple-qrcode).
 
-Install the pre-release from the main branch.
+The current release is v0.1.0 alpha.
 
 | If you want to… | Read |
 | --- | --- |

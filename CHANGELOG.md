@@ -6,6 +6,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 
-- The package scaffold.
+- Generate SVG, PNG and EPS QR codes with configurable encoding, error correction, styling and PNG logos.
+- Encode email, phone, SMS, geographic coordinates, WiFi and Bitcoin payloads.
+- Render Laravel for Go responses and template markup through the Laravel adapter.
+- Verify parity against 74 shared PHP fixtures and document intentional differences.

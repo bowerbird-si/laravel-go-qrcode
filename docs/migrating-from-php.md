@@ -61,6 +61,7 @@ To convert a PHP alpha, multiply by 2.55 and round: PHP 100 is Go 255 (opaque), 
 | `QrCode::geo($lat, $lng)` | `qrcode.Geo{Latitude: lat, Longitude: lng}.Payload()` |
 | `QrCode::wiFi(['ssid' => …, 'encryption' => 'WPA', 'password' => …, 'hidden' => true])` | `qrcode.WiFi{SSID: …, Auth: qrcode.WiFiWPA, Password: &…, Hidden: &…}.Payload()` |
 | `QrCode::BTC($address, $amount, [...])` | `qrcode.Bitcoin{Address: address, Amount: &amount, …}.Payload()` |
+| *(Go addition)* | `qrcode.SEPATransfer{…}.Payload()` and `g.GenerateSEPA(transfer, format)` (EPC069-12 level M) |
 
 In PHP the helper returns the rendered image; in Go `Payload()` returns the text, and you render it
 with any method: `g.PNG(text)`. Pass the amount as a decimal string such as `"0.001"`. See [Payloads](payloads.md)

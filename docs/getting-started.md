@@ -5,7 +5,7 @@ Install the module, create a generator and render your first QR code as SVG, PNG
 Add the module:
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-qrcode@v0.1.0
+go get github.com/bowerbird-si/laravel-go-qrcode@v0.1.1
 ```
 
 Create a generator, then render text in the format you need:

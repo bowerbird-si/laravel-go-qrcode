@@ -9,7 +9,7 @@ Match errors with `errors.Is`, as functions wrap sentinels with additional conte
 | Sentinel | When it is returned | Fix |
 | --- | --- | --- |
 | `qrcode.ErrInvalidOption` | Nil option; `Size` outside `1–4096`; `Margin` outside `0–4096`; invalid correction level, charset, style amount, eye or gradient; invalid logo fraction/dimensions/format/size (`>16 MiB` or `>4096px`); invalid format; logo used with SVG/EPS; non-opaque EPS color; PNG canvas smaller than `matrix.Size() + 2*margin`; `DataURI` called with `EPSFormat` | Check option bounds and format compatibility below |
-| `qrcode.ErrInvalidPayload` | Empty text or invalid structured payload (`Email`, `Geo`, `PhoneNumber`, `SMS`, `WiFi`, `Bitcoin`) | Validate non-empty input and structured field rules in [Payloads](payloads.md) |
+| `qrcode.ErrInvalidPayload` | Empty text or invalid structured payload (`Email`, `Geo`, `PhoneNumber`, `SMS`, `WiFi`, `Bitcoin`, `SEPATransfer`) | Validate non-empty input and structured field rules in [Payloads](payloads.md) |
 | `qrcode.ErrUnencodable` | Invalid UTF-8 or text containing characters outside the chosen `Encoding` (including `ISO-8859-12` in byte mode) | Set `qrcode.Encoding("UTF-8")` |
 | `qrcode.ErrDataTooLong` | Text exceeds QR capacity at the chosen error-correction level or exceeds `7089 * 4` bytes | Shorten the payload or lower `ErrorCorrection` |
 | `io.ErrShortWrite` / writer error | `WriteTo` target returns a write error or short write | Inspect the underlying `io.Writer` |
@@ -45,6 +45,11 @@ Match errors with `errors.Is`, as functions wrap sentinels with additional conte
 
 - **Cause:** `EyeColor(eye, outer, inner)` takes the **outer ring** color first and the **inner center** color second. `EyeCircle` draws a square outer ring with a round center (matching Simple QrCode).
 - **Fix:** Swap the two color arguments if the ring and center are reversed, and check [Options and styles](options.md#eyes) for eye shapes.
+
+### SEPA payment QR fails with `ErrInvalidPayload`
+
+- **Cause:** `SEPATransfer.Payload()` and `GenerateSEPA` enforce EPC069-12 version `002` constraints: valid IBAN and optional BIC format, beneficiary length (up to 70 Unicode code points), plain EUR decimal amount between `0.01` and `999999999.99` without the `EUR` prefix, mutually exclusive `StructuredReference` and `RemittanceText`, no control characters, and a maximum total length of 331 UTF-8 bytes including line feeds.
+- **Fix:** Inspect the wrapped error text alongside `errors.Is(err, qrcode.ErrInvalidPayload)`, keep only one of `StructuredReference` or `RemittanceText`, shorten multi-byte UTF-8 notes if the byte total exceeds 331, and see [SEPA credit transfers](payloads.md#sepa-credit-transfers).
 
 ### `ModuleStyle(qrcode.Dot, 0)` or `ModuleStyle(qrcode.Round, 1)` fails
 

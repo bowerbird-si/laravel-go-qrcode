@@ -7,7 +7,7 @@ text = "Tests compare behavior with fixtures from `simplesoftwareio/simple-qrcod
 
 [[feature]]
 title = "Typed payload helpers"
-text = "Build payloads for WiFi networks, email, SMS, geographic coordinates, phone numbers and Bitcoin payments. Each helper validates its input."
+text = "Build payloads for EPC069-12 SEPA payment requests, WiFi networks, email, SMS, geographic coordinates, phone numbers and Bitcoin payments. Each helper validates its input."
 
 [[feature]]
 title = "Laravel for Go adapter"
@@ -41,4 +41,25 @@ lang = "html"
 code = """
 {{ qrcode .TicketURL }}
 <img src="{{ qrcodeSrc .TicketURL }}" alt="Ticket QR code">
+"""
+
+[[example]]
+title = "Generate a SEPA invoice payment QR"
+text = "Use `GenerateSEPA` to encode an EPC069-12 transfer payload as raw UTF-8 at error correction level M."
+lang = "go"
+code = """
+g, err := qrcode.New(qrcode.Size(385), qrcode.Margin(4))
+if err != nil {
+	log.Fatal(err)
+}
+
+png, err := g.GenerateSEPA(qrcode.SEPATransfer{
+	Beneficiary:         "Example Shop",
+	IBAN:                "BE59000000012326",
+	Amount:              new("12.34"),
+	StructuredReference: "+++000/0000/12326+++",
+}, qrcode.PNGFormat)
+if err != nil {
+	log.Fatal(err)
+}
 """

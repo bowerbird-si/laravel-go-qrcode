@@ -98,7 +98,7 @@ Every ability is listed in [`parity.toml`](parity.toml), with the tests that cov
 ## Installation and configuration
 
 See the [guide](docs/index.md): [options and styles](docs/options.md), [payloads](docs/payloads.md),
-[Laravel for Go](docs/laravel.md) and [migrating from PHP](docs/migrating-from-php.md).
+[Laravel for Go](docs/laravel.md), [cookbook](docs/cookbook.md), [troubleshooting](docs/troubleshooting.md) and [migrating from PHP](docs/migrating-from-php.md).
 
 ## Compatibility
 
@@ -109,7 +109,7 @@ See the [guide](docs/index.md): [options and styles](docs/options.md), [payloads
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-24 tests · 74 PHP fixtures (counted by `kit readme`)
+28 tests · 74 PHP fixtures (counted by `kit readme`)
 <!-- /kit:counts -->
 
 ## Contributing

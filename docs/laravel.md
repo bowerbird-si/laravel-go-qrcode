@@ -57,6 +57,9 @@ return web.View("ticket", map[string]any{
 
 The template helpers turn text into generated SVG geometry or encoded PNG bytes. Pass the original text to either helper.
 
+- **Encoding default:** view helpers inherit the app generator's options from `laravelqr.New(...)`, which defaults to `ISO-8859-1`. Pass `qrcode.Encoding("UTF-8")` to `laravelqr.New(...)` if your templates render characters outside ISO-8859-1 (such as `€` or CJK text).
+- **Do not set `Logo` or `LogoBytes` as an app-wide default if your views use `qrcode`:** logos are PNG-only, so a shared logo on `laravelqr.New` makes every inline SVG `{{ qrcode ... }}` call fail with `ErrInvalidOption`. Pass logo options per call to `qrcodeSrc`, `laravelqr.Response` or `From(ctx).With(...)` instead.
+
 ## As a response
 
 `laravelqr.Response` renders a code with the app's defaults plus any extra options, and sets
@@ -86,7 +89,7 @@ router.Get("/ticket.png", func(r *web.Request) *web.Response {
 png, err := laravelqr.From(r.Context()).PNG("https://example.com/tickets/42")
 ```
 
-Call `From` with an application context after installing the package. It uses Laravel’s service lookup.
+Call `From` with an application context after installing the package. It uses Laravel's service lookup and panics if called outside an application scope or before `laravelqr.Package` is registered.
 
 ## In email
 
@@ -105,3 +108,9 @@ return mail.To(guest).Send(r.Context(), mail.Message{
 ```
 
 Use PNG in email: many mail clients don't show SVG or `data:` URIs.
+
+## Next steps
+
+- Review all styling and encoding options in [Options and styles](options.md).
+- Copy tested route, view and logo recipes from the [Cookbook](cookbook.md).
+- Look up sentinel errors in [Troubleshooting](troubleshooting.md).

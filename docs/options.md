@@ -6,12 +6,11 @@ functions. They apply in order, so a later option wins.
 ## Size and margin
 
 ```go
-qrcode.Size(300)  // width and height in pixels, 1–4096; default 100
-qrcode.Margin(2)  // quiet zone in modules on each side; default 0
+qrcode.Size(300)  // width and height in pixels, 1–4096 (MaxSize); default 100
+qrcode.Margin(2)  // quiet zone in modules on each side, 0–4096; default 0
 ```
 
-Scanners read codes more reliably with a margin of at least four modules. PNG output needs at least one pixel per
-module, so a long text at a small size returns `ErrInvalidOption`.
+Scanners read codes more reliably with a margin of at least four modules. PNG output needs at least one pixel per module including both quiet-zone sides (`size >= matrix.Size() + 2*margin`, or `17 + 4*version + 2*margin`), so a long text or large margin at a small size returns `ErrInvalidOption`. Choose a size that is a multiple of `matrix.Size() + 2*margin` for uniform module widths.
 
 ## Error correction
 
@@ -97,7 +96,7 @@ qrcode.Encoding("UTF-8")
 ```
 
 You always pass text as a Go (UTF-8) string; `Encoding` sets the character set written into the code.
-The default is ISO-8859-1, like PHP. Names are case-insensitive:
+The default is ISO-8859-1, like PHP. Names are case-insensitive.
 
 Byte encodings include ISO-8859-1 through ISO-8859-11, ISO-8859-13 through ISO-8859-16, Shift-JIS
 (also `SJIS` and `SHIFT_JIS`), Windows-1250, Windows-1251, Windows-1252, Windows-1256, UTF-16BE, UTF-8,
@@ -128,13 +127,11 @@ png, err := g.PNG("https://example.com")
 
 - `LogoBytes(data, fraction)` decodes PNG, JPEG or the first frame of a GIF, up to 16 MiB.
 - `Logo(img, fraction)` takes an `image.Image` you already have.
-- `fraction` is the logo's largest width relative to the code, typically 0.2. The logo keeps its aspect
-  ratio.
+- Source logo images must have positive dimensions no greater than 4096 pixels per side, and `fraction` must lie in `(0, 1]` (typically `0.2`). The logo stays centered, keeps its aspect ratio and is constrained inside the symbol area.
 - The option copies the image when you create it, so you can reuse it across generators and goroutines.
 - Rendering SVG or EPS with a logo returns `ErrInvalidOption`.
 
-Scan the result at the size you will print it: a large logo at a low error correction level can make
-the code unreadable.
+Scan the result at the size you will print it: the library does not check whether a logo obscures too many modules to scan, and a large logo at a low error correction level can make the code unreadable.
 
 ## Custom rendering
 
@@ -156,3 +153,9 @@ for y := 0; y < m.Size(); y++ {
 
 `m.Version()` and `m.Level()` report the QR version and error correction level. The matrix has no quiet
 zone; add your own margin.
+
+## Next steps
+
+- Build structured payloads in [Payloads](payloads.md).
+- Wire views and HTTP responses in [Laravel for Go](laravel.md).
+- Copy complete styled and logo examples from the [Cookbook](cookbook.md).

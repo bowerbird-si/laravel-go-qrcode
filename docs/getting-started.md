@@ -16,9 +16,9 @@ if err != nil {
 	return err
 }
 
-svg, err := g.SVG("https://example.com")   // []byte, image/svg+xml
-png, err := g.PNG("https://example.com")   // []byte, image/png
-eps, err := g.EPS("https://example.com")   // []byte, application/postscript
+svgBytes, err := g.SVG("https://example.com") // check err; image/svg+xml
+pngBytes, err := g.PNG("https://example.com") // check err; image/png
+epsBytes, err := g.EPS("https://example.com") // check err; application/postscript
 ```
 
 `Generate(text, format)` does the same with a `qrcode.Format` value (`SVGFormat`, `PNGFormat`,
@@ -71,4 +71,8 @@ ISO-8859-1, black on white, square modules. These match PHP.
 
 Check them with `errors.Is`.
 
-See [Options and styles](options.md) to configure the generator.
+## Next steps
+
+- Configure colors, module and eye styles, gradients, encoding and logos in [Options and styles](options.md).
+- Build Wi-Fi, email, SMS, phone, geo and Bitcoin payloads in [Payloads](payloads.md).
+- Copy tested examples from the [Cookbook](cookbook.md).

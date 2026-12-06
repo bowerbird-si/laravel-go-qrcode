@@ -1,6 +1,6 @@
 # Payloads
 
-A QR code holds text. Phones act on some formats: they open an email draft, dial a number or join a WiFi
+A QR code holds text. Phones act on some formats: they open an email draft, dial a number or join a Wi-Fi
 network. Each payload type builds that text; pass the result to any render method.
 
 ```go
@@ -23,9 +23,9 @@ Optional fields are pointers: leave them `nil` to omit them.
 | `qrcode.Bitcoin` | `Address`, `Amount *string`, `Label *string`, `Message *string`, `ReturnURL *string` | `bitcoin:bc1qexample?amount=0.001` |
 
 Invalid fields return `qrcode.ErrInvalidPayload`: a phone number with characters that don't belong in
-one, coordinates outside ±90 and ±180, or a Bitcoin amount that isn't a plain decimal.
+one, coordinates outside ±90 and ±180, or a Bitcoin amount that isn't a non-negative plain decimal with at most eight fractional digits.
 
-## WiFi
+## Wi-Fi
 
 ```go
 password := "guest-code"
@@ -48,5 +48,10 @@ package escapes `;`, `,`, `:`, `\` and `"` in the SSID and password.
 - Phone numbers use hyphens as visual separators where the input contains spaces.
 - SMS requires a recipient and percent-escapes the `?body=` query. [RFC 5724](https://www.rfc-editor.org/rfc/rfc5724)
 - Geo formats coordinates as decimal degrees, including very small values.
-- WiFi escapes delimiters and writes an explicit boolean as `true` or `false`. [Simple QrCode #333](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/333)
-- Bitcoin takes an exact decimal string. It percent-escapes query values and omits the question mark when all parameters are unset.
+- Wi-Fi escapes delimiters and writes an explicit boolean as `true` or `false`. [Simple QrCode #333](https://github.com/SimpleSoftwareIO/simple-qrcode/issues/333)
+- Bitcoin takes a non-negative exact decimal string with at most eight fractional places. It percent-escapes query values and omits the question mark when all parameters are unset.
+
+## Next steps
+
+- Style the rendered QR code in [Options and styles](options.md).
+- Copy tested Wi-Fi and payment recipes from the [Cookbook](cookbook.md).

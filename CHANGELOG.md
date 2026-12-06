@@ -6,9 +6,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
 ### Added
 
-- Build EPC069-12 SEPA credit transfer payloads with `SEPATransfer` and render payment QR codes at level M with `GenerateSEPA`.
+- Build EPC069-12 SEPA credit transfer payloads with `SEPATransfer` and render payment QR codes at error correction level M with `Generator.GenerateSEPA()`.
 
 ## [0.1.0] - 2026-12-04
 
@@ -18,3 +20,7 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - Encode email, phone, SMS, geographic coordinates, WiFi and Bitcoin payloads.
 - Render Laravel for Go responses and template markup through the Laravel adapter.
 - Verify parity against 74 shared PHP fixtures and document intentional differences.
+
+[Unreleased]: https://github.com/bowerbird-si/laravel-go-qrcode/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/bowerbird-si/laravel-go-qrcode/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/bowerbird-si/laravel-go-qrcode/releases/tag/v0.1.0

@@ -87,3 +87,12 @@ See [Laravel for Go](laravel.md).
 - Supply opaque colors for EPS.
 - Check errors from `New`, `With` and the render call. These cover unsupported encoding names, invalid payloads and options, and requests that exceed the symbol’s capacity.
 - A different QR version or mask can represent the same payload.
+
+## Next steps
+
+- [Getting started](getting-started.md) — install the module and render SVG, PNG, EPS, and data URIs.
+- [Options and styling](options.md) — colors, gradients, module/eye shapes, and logo merging.
+- [Payloads](payloads.md) — EPC069-12 SEPA, WiFi, email, SMS, geo, phone, and Bitcoin helpers.
+- [Laravel for Go](laravel.md) — register `laravelqr` for view helpers and image responses.
+- [Cookbook](cookbook.md) — compiled recipes for tickets, SEPA invoices, and mail attachments.
+- [Troubleshooting](troubleshooting.md) — error sentinels, EPS transparency, and capacity fixes.

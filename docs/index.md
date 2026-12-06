@@ -1,8 +1,8 @@
 # laravel-go-qrcode
 
-Generate styled SVG, PNG and EPS QR codes in Go and Laravel for Go, checked against 74 fixtures from [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/simple-qrcode) 4.2.0.
+Generate styled SVG, PNG, and EPS QR codes in Go and Laravel for Go with typed payload helpers.
 
-Configure module and eye shapes, colors, gradients and centered PNG logos with the root `qrcode` package, or register `laravelqr` for shared app defaults, HTTP image responses and template helpers.
+Checked against 74 fixtures from [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/simple-qrcode) 4.2.0. Configure module and eye shapes, colors, gradients and centered PNG logos with the root `qrcode` package, or register `laravelqr` for shared app defaults, HTTP image responses and template helpers.
 
 ## Start
 

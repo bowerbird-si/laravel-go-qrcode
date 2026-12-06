@@ -1,6 +1,6 @@
 # Cookbook
 
-Complete, tested Go recipes for styled PNG codes with centered logos, guest Wi-Fi cards, Laravel HTTP responses and view overrides, structured payment/contact payloads and custom matrix renderers.
+Tested Go recipes for branded PNG logos, guest Wi-Fi, SEPA invoices, Laravel responses, templates, and custom matrices.
 
 Runnable versions of these recipes are verified by `go test ./...` in `cookbook_test.go` and `laravelqr/cookbook_test.go`.
 

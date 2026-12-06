@@ -1,8 +1,8 @@
 # Migrating from PHP
 
-Each simplesoftwareio/simple-qrcode call and its Go equivalent. In PHP you chain settings on the
-`QrCode` facade; in Go you pass options to `qrcode.New` (or `laravelqr.New` for app-wide defaults) and
-call a render method.
+Map `simplesoftwareio/simple-qrcode` facade chains to Go options, generators, and Laravel for Go helpers.
+
+In PHP you chain settings on the `QrCode` facade; in Go you pass options to `qrcode.New` (or `laravelqr.New` for app-wide defaults) and call a render method.
 
 ```php
 QrCode::size(300)->margin(1)->errorCorrection('H')->generate('Hello');

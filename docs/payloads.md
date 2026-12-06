@@ -1,7 +1,8 @@
 # Payloads
 
-A QR code holds text. Phones act on some formats: they open an email draft, dial a number or join a Wi-Fi
-network. Each payload type builds that text; pass the result to any render method.
+Build validated QR payloads for email, phone, SMS, geo, Wi-Fi, Bitcoin, and EPC069-12 SEPA credit transfers.
+
+A QR code holds text that phones act on—opening an email draft, dialing a number, joining Wi-Fi, or prefilling a payment. Each payload type builds that text for any render method.
 
 ```go
 text, err := qrcode.PhoneNumber{Number: "+32 9 123 45 67"}.Payload()

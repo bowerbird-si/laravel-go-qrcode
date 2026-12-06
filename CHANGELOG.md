@@ -6,6 +6,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Added
+
+- Build EPC069-12 SEPA credit transfer payloads with `SEPATransfer` and render payment QR codes at level M with `GenerateSEPA`.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

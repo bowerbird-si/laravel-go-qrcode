@@ -15,7 +15,7 @@ Configure module and eye shapes, colors, gradients and centered PNG logos with t
 | If you want to… | Read |
 | --- | --- |
 | Set size, quiet zone, colors, module and eye styles, gradients, encoding or a PNG logo | [Options and styles](options.md) |
-| Build QR payloads for Wi-Fi, email, SMS, phone calls, coordinates and Bitcoin | [Payloads](payloads.md) |
+| Build QR payloads for Wi-Fi, email, SMS, phone calls, coordinates, Bitcoin and SEPA payments | [Payloads](payloads.md) |
 | Register `laravelqr` for views, responses, `From(ctx)` and inline email images | [Laravel for Go](laravel.md) |
 
 ## Cookbook
@@ -29,6 +29,7 @@ Configure module and eye shapes, colors, gradients and centered PNG logos with t
 | If you want to… | Read |
 | --- | --- |
 | Look up sentinel errors, PNG sizing rules and common fixes | [Troubleshooting](troubleshooting.md) |
+| Understand what validation covers for payment QR codes | [Security](security.md) |
 
 ## Migrating
 

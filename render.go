@@ -68,6 +68,10 @@ func (g Generator) Generate(text string, format Format) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
+	return g.renderMatrix(matrix, format)
+}
+
+func (g Generator) renderMatrix(matrix Matrix, format Format) ([]byte, error) {
 	var out bytes.Buffer
 	switch format {
 	case SVGFormat:

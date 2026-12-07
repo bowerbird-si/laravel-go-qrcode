@@ -1,7 +1,6 @@
 # Options and styles
 
-Pass options to `qrcode.New`, `Generator.With`, `laravelqr.New`, `laravelqr.Response` or the view
-functions. They apply in order, so a later option wins.
+Pass options to `qrcode.New`, `Generator.With`, `laravelqr.New`, `laravelqr.Response` or the view functions. They apply in order, so a later option wins.
 
 ## Size and margin
 

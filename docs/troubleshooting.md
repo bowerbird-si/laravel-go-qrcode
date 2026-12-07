@@ -56,6 +56,16 @@ Match errors with `errors.Is`, as functions wrap sentinels with additional conte
 - **Cause:** `Square` accepts amounts in `[0, 1)` (ignoring the value), whereas `Dot` and `Round` require strictly `(0, 1)` (greater than `0` and strictly less than `1`).
 - **Fix:** Pass an amount such as `0.5` for `Dot` or `Round`.
 
+### Payload helper (`Email`, `Geo`, `Bitcoin`, `SMS`) fails with `ErrInvalidPayload`
+
+- **Cause:** Each structured payload validates its own fields before returning text: `Email` rejects malformed mailboxes or control characters, `Geo` rejects `NaN`/infinity or coordinates outside `[-90, 90]` / `[-180, 180]`, `Bitcoin` rejects negative amounts or more than eight fractional digits, and `SMS` requires a non-empty recipient.
+- **Fix:** Validate user input before constructing the payload struct and check the wrapped error message alongside `errors.Is(err, qrcode.ErrInvalidPayload)`.
+
+### Text exceeds QR capacity (`ErrDataTooLong`)
+
+- **Cause:** The encoded text exceeds the symbol capacity at the selected `ErrorCorrection` level (especially at `High` / `H`, which reserves ~30% of codewords for recovery) or exceeds the `7089 * 4` byte preflight cap.
+- **Fix:** Shorten the payload (for example by linking to a short URL instead of embedding raw data) or lower error correction from `High` to `Medium` (`M`) or `Low` (`L`).
+
 ## Next steps
 
 - Review all styling options and ranges in [Options and styles](options.md).

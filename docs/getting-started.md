@@ -22,7 +22,32 @@ epsBytes, err := g.EPS("https://example.com") // check err; application/postscri
 ```
 
 `Generate(text, format)` does the same with a `qrcode.Format` value (`SVGFormat`, `PNGFormat`,
-`EPSFormat`), and `format.ContentType()` gives its MIME type.
+`EPSFormat`), and `format.ContentType()` gives its MIME type:
+
+```go
+format := qrcode.PNGFormat
+raw, err := g.Generate("https://example.test/", format)
+if err != nil {
+	return err
+}
+fmt.Printf("%s (%d bytes)\n", format.ContentType(), len(raw))
+```
+
+## Use with Laravel for Go
+
+Register `laravelqr.New(...)` in `laravel.Options.Packages` to get `{{ qrcode .URL }}` (inline SVG), `{{ qrcodeSrc .URL }}` (PNG data URI) and `laravelqr.Response(ctx, text, format)` HTTP responses:
+
+```go
+qr, err := laravelqr.New(qrcode.Size(200), qrcode.Margin(4), qrcode.Encoding("UTF-8"))
+if err != nil {
+	return err
+}
+app, err := laravel.New(laravel.Options{
+	Packages: []laravel.Package{qr},
+})
+```
+
+See [Laravel for Go](laravel.md) for route responses, email attachments and per-call template overrides.
 
 ## Save to a file
 

@@ -1,7 +1,6 @@
 # Laravel for Go
 
-The `laravelqr` subpackage installs a shared generator in your app, adds two view functions and
-returns QR images from routes.
+The `laravelqr` subpackage installs a shared generator in your app, adds two view functions and returns QR images from routes.
 
 ## Install the package
 

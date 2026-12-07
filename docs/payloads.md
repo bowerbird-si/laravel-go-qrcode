@@ -44,6 +44,41 @@ text, err := qrcode.WiFi{
 `qrcode.WiFiNoPassword` (an open network, stated) or `qrcode.WiFiOpen` (the field left out). The
 package escapes `;`, `,`, `:`, `\` and `"` in the SSID and password.
 
+## Email, geo, phone and SMS
+
+Build contact and location payloads with `Email`, `Geo`, `PhoneNumber` and `SMS`. Leave `Email.To` empty when you only want to prefill a subject and body, or supply a validated address from your application:
+
+```go
+draft, err := qrcode.Email{
+	Subject: new("Ticket 42"),
+	Body:    new("Hello from Go"),
+}.Payload()
+
+location, err := qrcode.Geo{Latitude: 51.0543, Longitude: 3.7174}.Payload()
+call, err := qrcode.PhoneNumber{Number: "+32 9 123 45 67"}.Payload()
+sms, err := qrcode.SMS{Number: "+3291234567", Body: new("See you at 8")}.Payload()
+```
+
+- `Email.Payload()` checks that any non-empty `To` is a single mailbox address without display names or line breaks, percent-encodes spaces as `%20` and normalizes line breaks to CRLF.
+- `Geo.Payload()` formats plain decimal degrees and rejects `NaN`, infinities or out-of-range coordinates (`±90` / `±180`) with `qrcode.ErrInvalidPayload`.
+- `PhoneNumber.Payload()` and `SMS.Payload()` check allowed characters but do not verify carrier numbering plans—validate untrusted phone numbers first with [laravel-go-phone](https://oss.bowerbird.si/go-phone/).
+
+## Bitcoin payment URIs
+
+Pass `Amount` as a plain non-negative decimal string with up to eight fractional digits to avoid floating-point rounding:
+
+```go
+uri, err := qrcode.Bitcoin{
+	Address:   "bc1qexampleaddress",
+	Amount:    new("0.0025"),
+	Label:     new("Coffee"),
+	Message:   new("Invoice 1042"),
+	ReturnURL: new("https://example.test/paid"),
+}.Payload()
+```
+
+When all optional pointer fields are `nil`, `Bitcoin.Payload()` omits the `?` query separator. `Address` is validated for safe characters without checking on-chain checksums, so validate untrusted addresses in application code before rendering payment QR codes.
+
 ## SEPA credit transfers
 
 Use `SEPATransfer` to prefill a euro transfer from an invoice. `Payload()` writes the

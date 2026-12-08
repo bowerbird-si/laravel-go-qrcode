@@ -80,7 +80,7 @@ Follows [simplesoftwareio/simple-qrcode](https://github.com/SimpleSoftwareIO/sim
 | --- | --- | --- | --- | --- | --- | --- |
 | full | 50 | 23 | 27 | 0 | 74 | 2026-12-04 |
 
-Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
+Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/laravel-go-qrcode/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP

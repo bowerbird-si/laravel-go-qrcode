@@ -2,12 +2,12 @@ module github.com/bowerbird-si/laravel-go-qrcode
 
 go 1.27
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/krobertson/go-qr v0.0.0-20250209074705-9e6387c2227b
 	github.com/makiuchi-d/gozxing v0.1.1
-	go.laravel.com v0.2.0
+	go.laravel.com v0.3.0
 	golang.org/x/image v0.48.0
 	golang.org/x/text v0.44.0
 )

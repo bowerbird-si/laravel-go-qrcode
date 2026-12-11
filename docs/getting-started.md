@@ -2,10 +2,12 @@
 
 Install the module, create a generator and render your first QR code as SVG, PNG or EPS.
 
+This module needs Go 1.27. The `laravelqr` adapter needs `go.laravel.com` v0.3.0.
+
 Add the module:
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-qrcode@v0.1.1
+go get github.com/bowerbird-si/laravel-go-qrcode@v0.2.0
 ```
 
 Create a generator, then render text in the format you need:

@@ -6,6 +6,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** requires `go.laravel.com` v0.3.0 (was v0.2.0).
+
 ## [0.1.1] - 2026-12-06
 
 ### Added

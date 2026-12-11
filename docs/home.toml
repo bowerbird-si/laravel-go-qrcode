@@ -1,6 +1,6 @@
 tagline = "Styled QR codes for Go and Laravel for Go."
 lead = "Render QR codes as SVG, PNG or EPS. Set module and eye shapes, colors and gradients, and add logos to PNG output."
-install = "go get github.com/bowerbird-si/laravel-go-qrcode"
+install = "go get github.com/bowerbird-si/laravel-go-qrcode@v0.2.0"
 
 [[feature]]
 title = "PHP conformance fixtures"

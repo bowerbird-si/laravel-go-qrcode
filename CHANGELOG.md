@@ -6,9 +6,42 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+Requires go.laravel.com v0.3.0 (was v0.2.0).
+
 ### Changed
 
 - **Breaking:** requires `go.laravel.com` v0.3.0 (was v0.2.0).
+
+### Migration from 0.1
+
+Before, in `go.mod`:
+
+```text
+require (
+    github.com/bowerbird-si/laravel-go-qrcode v0.1.1
+    go.laravel.com v0.2.0
+)
+```
+
+Upgrade both modules together:
+
+```sh
+go get github.com/bowerbird-si/laravel-go-qrcode@v0.2.0 go.laravel.com@v0.3.0
+go mod tidy
+```
+
+After, in `go.mod`:
+
+```text
+require (
+    github.com/bowerbird-si/laravel-go-qrcode v0.2.0
+    go.laravel.com v0.3.0
+)
+```
+
+No changes to calls to this package are needed.
 
 ## [0.1.1] - 2026-12-06
 
@@ -25,6 +58,7 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - Render Laravel for Go responses and template markup through the Laravel adapter.
 - Verify parity against 74 shared PHP fixtures and document intentional differences.
 
-[Unreleased]: https://github.com/bowerbird-si/laravel-go-qrcode/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/bowerbird-si/laravel-go-qrcode/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/bowerbird-si/laravel-go-qrcode/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/bowerbird-si/laravel-go-qrcode/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/bowerbird-si/laravel-go-qrcode/releases/tag/v0.1.0
